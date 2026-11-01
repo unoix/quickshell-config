@@ -6,8 +6,12 @@ import qs
 
 Item {	
 	id: valuer
-	width: Config.barHeight
-	height: Config.barHeight
+
+	implicitWidth: Config.barHeight - 2
+	implicitHeight: implicitWidth
+
+	width: parent ? parent.height : implicitWidth
+	height: width
 
 	property real strokeWidth: 4
 	property url iconSource
@@ -15,8 +19,8 @@ Item {
 	required property real percentage
 
 	Item {
-		width: Config.barHeight
-		height: Config.barHeight
+		width: valuer.width
+		height: valuer.height
 		visible: valuer.hasIcon
 		anchors.centerIn: parent
 
@@ -49,8 +53,8 @@ Item {
 	}
 
 	Shape {
-		width: Config.barHeight
-		height: Config.barHeight 
+		width: valuer.width
+		height: valuer.height
 		anchors.centerIn: parent
 		preferredRendererType: Shape.CurveRenderer
 		
@@ -61,8 +65,8 @@ Item {
 			fillColor: "transparent"
 
 			PathAngleArc {
-				centerX: Config.barHeight/2
-				centerY: Config.barHeight/2
+				centerX: valuer.width / 2 
+				centerY: valuer.height / 2
 				radiusX: centerX - valuer.strokeWidth
 				radiusY: centerY - valuer.strokeWidth
 				startAngle: 0
@@ -77,8 +81,8 @@ Item {
 			capStyle: ShapePath.RoundCap
 
 			PathAngleArc {
-				centerX: Config.barHeight/2
-				centerY: Config.barHeight/2
+				centerX: valuer.width / 2
+				centerY: valuer.height / 2
 				radiusX: centerX - valuer.strokeWidth
 				radiusY: centerY - valuer.strokeWidth
 				startAngle: 270

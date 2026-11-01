@@ -15,27 +15,19 @@ PanelWindow {
 	}
 
 	height: Config.barHeight + 2
-//	width: Config.barWidth
+	width: 1920
 
-	color: "#ff7c11"
+	color: "transparent"
 
-	RowLayout {
-		anchors {
-			fill: parent
-			leftMargin: 6
-			rightMargin: 6
-			topMargin: 2
-		}
-
-		Battery {}
-
-		Audio {}
-
-		Brightness {}
-
-		Text {
-			text: Quickshell.configDir
-		}
+		
+	Left {
+		anchors.left: parent.left
+		anchors.verticalCenter: parent.verticalCenter
+		anchors.leftMargin: 6
 	}
 
+	Text { color: "white"; text: "xmx"; anchors.centerIn: parent }	
+
+	Text { color: "white"; text: "xrx"; anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter }
+		
 }
