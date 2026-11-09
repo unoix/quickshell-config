@@ -17,12 +17,12 @@ Valuer {
 		const audio = sink?.audio
 
 		if ( !audio  || audio.muted ) {
-			return Quickshell.configDir + "/assets/volume-x.svg"
+			return Quickshell.shellDir + "/assets/volume-x.svg"
 		}
 
 		const p = audio.volume * 100
-        	if (p < 15)  return Quickshell.configDir + "/assets/volume.svg"
-        	if (p < 60) return Quickshell.configDir + "/assets/volume-1.svg"
-		return Quickshell.configDir + "/assets/volume-2.svg"
+        	if (p < 15)  return Quickshell.shellDir + "/assets/volume.svg"
+        	if (p < 60) return Quickshell.shellDir + "/assets/volume-1.svg"
+		return Quickshell.shellDir + "/assets/volume-2.svg"
     }
 }

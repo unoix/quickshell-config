@@ -8,14 +8,16 @@ import "./"
 
 QtObject {
 	
-//	id: root
+	id: root
 
 	//bar
 	readonly property int barHeight: 35
 	readonly property int barWidth: 1920
 	property int borderWidth: 0
+	property int outMargin: 6
 
-	property Process hyprctl: Process {
+	//bordersize
+	property Process hyprctl_border: Process {
 		running: true
 
 		command: ["hyprctl", "getoption", "general:bordersize", "-j"]
@@ -23,7 +25,20 @@ QtObject {
 		stdout: StdioCollector {
 			onStreamFinished: {
 				var data = JSON.parse(text)
-				parent.borderWidth = data.int
+				root.borderWidth = data.int
+			}
+		}
+	}
+	//outMargi
+	property Process hyprctl_margin: Process {
+		running: true
+
+		command: ["hyprctl", "getoption", "general:gaps_out", "-j"]
+
+		stdout: StdioCollector {
+			onStreamFinished: {
+				var data = JSON.parse(text)
+				root.outMargin = parseInt(data.css)
 			}
 		}
 	}

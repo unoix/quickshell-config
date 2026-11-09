@@ -14,8 +14,14 @@ PanelWindow {
 		right: true
 	}
 
-	height: Config.barHeight + 2
-	width: 1920
+	margins {
+		top: 2
+		left: Config.outMargin
+		right: Config.outMargin
+	}
+
+	implicitHeight: Config.barHeight + 2
+	implicitWidth: 1920 - margins.left * 2
 
 	color: "transparent"
 
@@ -23,10 +29,9 @@ PanelWindow {
 	Left {
 		anchors.left: parent.left
 		anchors.verticalCenter: parent.verticalCenter
-		anchors.leftMargin: 6
 	}
 
-	Text { color: "white"; text: "xmx"; anchors.centerIn: parent }	
+	Text { color: "white"; text: Config.outMargin; anchors.centerIn: parent }	
 
 	Text { color: "white"; text: "xrx"; anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter }
 		

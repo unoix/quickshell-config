@@ -10,8 +10,10 @@ Item {
 	implicitWidth: Config.barHeight - 2
 	implicitHeight: implicitWidth
 
-	width: parent ? parent.height : implicitWidth
+	width: parent ? parent.height - 2 : implicitWidth
 	height: width
+	anchors.verticalCenter: parent.verticalCenter
+
 
 	property real strokeWidth: 4
 	property url iconSource
@@ -48,7 +50,7 @@ Item {
 			anchors.centerIn: parent
 			source: icon
 			colorization: 1.0
-			colorizationColor: "#f0e2d6"
+			colorizationColor: Colors.fg
 		}*/
 	}
 
@@ -76,9 +78,19 @@ Item {
 		//Value
 		ShapePath {
 			strokeWidth: valuer.strokeWidth
-			strokeColor: Colors.fg
+//			strokeColor: Colors.fg
 			fillColor: "transparent"
 			capStyle: ShapePath.RoundCap
+
+			strokeGradient: ConicalGradient {
+				centerX: valuer.width / 2
+                		centerY: valuer.height / 2
+                		angle: 90 // Aligns the gradient start with the arc's start position (Top)
+
+				GradientStop { position: 1.0; color: Qt.darker(Colors.fg, 1.05) } // Darker at start
+				GradientStop { position: 0.5; color: Qt.darker(Colors.fg, 1.025) } // Midpoint transition
+				GradientStop { position: 0.0; color: Colors.fg }                 // Lightest at end
+            		}
 
 			PathAngleArc {
 				centerX: valuer.width / 2

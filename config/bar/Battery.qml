@@ -10,19 +10,19 @@ Valuer {
         const device = UPower.displayDevice
         
         if (!device) {
-            return Quickshell.configDir + "/assets/battery-warning.svg"
+            return Quickshell.shellDir + "/assets/battery-warning.svg"
         }
 
         // Check enum state
         if (device.state === UPowerDeviceState.Charging) {
-            return Quickshell.configDir + "/assets/battery-charging.svg"
+            return Quickshell.shellDir + "/assets/battery-charging.svg"
         }
 
         // Percentage thresholds (assuming 0 to 100 range)
         const p = device.percentage * 100
-        if (p < 5)  return Quickshell.configDir + "/assets/battery-warning.svg"
-        if (p < 30) return Quickshell.configDir + "/assets/battery-low.svg"
-        if (p < 70) return Quickshell.configDir + "/assets/battery-medium.svg"
-        return Quickshell.configDir + "/assets/battery-full.svg"
+        if (p < 5)  return Quickshell.shellDir + "/assets/battery-warning.svg"
+        if (p < 30) return Quickshell.shellDir + "/assets/battery-low.svg"
+        if (p < 70) return Quickshell.shellDir + "/assets/battery-medium.svg"
+        return Quickshell.shellDir + "/assets/battery-full.svg"
     }
 }
