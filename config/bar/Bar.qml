@@ -30,8 +30,9 @@ PanelWindow {
 		anchors.left: parent.left
 		anchors.verticalCenter: parent.verticalCenter
 	}
-
-	Text { color: "white"; text: Config.outMargin; anchors.centerIn: parent }	
+	
+	Workspaces { anchors.centerIn: parent }
+	//Text { color: "white"; text: Config.outMargin; anchors.centerIn: parent }	
 
 	Text { color: "white"; text: "xrx"; anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter }
 		

@@ -7,6 +7,8 @@ Rectangle {
 	width: row.width + (height * 0.25)
 	antialiasing: true
 
+	property real rowSpacing: 6
+
 	border {
 		color: Color.lighter( Colors.accent, 1.7 )
 		width: 2
@@ -26,6 +28,6 @@ Rectangle {
 		id: row
 		anchors.centerIn: parent
 		height: parent.height
-		spacing: 6
+		spacing: rowSpacing
 	}
 }
