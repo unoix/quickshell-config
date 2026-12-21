@@ -9,8 +9,11 @@ Valuer {
 	id: root
 	property int current: 0
 	property int max: 1515
+	
+	readonly property real norm: max > 2 ? Math.max(0, current - 2) / (max - 2) : 0
 
-    	percentage: max > 0 ? (current / max) : 0
+    	percentage: Math.pow(norm, 0.25)
+    //	percentage: max > 0 ? (current / max) : 0
 
     	readonly property string devicePath: "/sys/class/backlight/intel_backlight"
 
@@ -37,15 +40,9 @@ Valuer {
     	}
 
 	iconSource: {
-		const audio = sink?.audio
-
-		if ( !audio  || audio.muted ) {
-			return Quickshell.configDir + "/assets/volume-x.svg"
-		}
-
-		const p = audio.volume * 100
-        	if (p < 15)  return Quickshell.configDir + "/assets/volume.svg"
-        	if (p < 60) return Quickshell.configDir + "/assets/volume-1.svg"
-		return Quickshell.configDir + "/assets/volume-2.svg"
+		const p = percentage * 100
+        	if (p < 15)  return Quickshell.configDir + "/assets/brightness-0.svg"
+        	if (p < 60) return Quickshell.configDir + "/assets/brightness-1.svg"
+		return Quickshell.configDir + "/assets/brightness-2.svg"
     }
 }

@@ -10,7 +10,7 @@ Item {
 	implicitWidth: Config.barHeight - 2
 	implicitHeight: implicitWidth
 
-	width: parent ? parent.height - 2 : implicitWidth
+	width: parent ? parent.height * 0.825  : implicitWidth
 	height: width
 	anchors.verticalCenter: parent.verticalCenter
 
@@ -20,6 +20,12 @@ Item {
 	readonly property bool hasIcon: iconSource.toString() !== ""
 	required property real percentage
 
+	Behavior on percentage {
+		NumberAnimation {
+			duration: 300
+			easing.type: Easing.OutQuad
+		}
+	}
 	Item {
 		width: valuer.width
 		height: valuer.height
@@ -27,8 +33,8 @@ Item {
 		anchors.centerIn: parent
 
 		Image {
-			width: parent.width * 0.5
-			height: parent.height * 0.5
+			width: parent.width * 0.45
+			height: parent.height * 0.45
 			anchors.centerIn: parent
 
 			id: icon

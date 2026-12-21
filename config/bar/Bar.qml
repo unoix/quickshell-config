@@ -20,7 +20,7 @@ PanelWindow {
 		right: Config.outMargin
 	}
 
-	implicitHeight: Config.barHeight + 2
+	implicitHeight: Config.barHeight
 	implicitWidth: 1920 - margins.left * 2
 
 	color: "transparent"

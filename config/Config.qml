@@ -11,7 +11,7 @@ QtObject {
 	id: root
 
 	//bar
-	readonly property int barHeight: 35
+	readonly property int barHeight: 52
 	readonly property int barWidth: 1920
 	property int borderWidth: 0
 	property int outMargin: 6
