@@ -17,9 +17,9 @@ Rectangle {
 	radius: height/2
 	//color: Colors.accent
 	gradient: Gradient {
-		GradientStop { position: 1.0; color: Color.darker ( Colors.accent, 1.2 ) }
+		GradientStop { position: 1.0; color: Color.darker ( Colors.accent, 1.35 ) }
 		GradientStop { position: 0.5; color: Colors.accent }
-		GradientStop { position: 0.0; color: Color.lighter( Colors.accent, 1.05 ) }
+		GradientStop { position: 0.0; color: Color.lighter( Colors.accent, 1.1 ) }
 	}
 
 	default property alias contentData: row.data

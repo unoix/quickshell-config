@@ -14,7 +14,7 @@ QtObject {
 	readonly property int barHeight: 52
 	readonly property int barWidth: 1920
 	property int borderWidth: 0
-	property int outMargin: 6
+	property int outMargin: 8
 
 	//bordersize
 	property Process hyprctl_border: Process {
@@ -31,7 +31,7 @@ QtObject {
 	}
 	//outMargi
 	property Process hyprctl_margin: Process {
-		running: true
+		running: false
 
 		command: ["hyprctl", "getoption", "general:gaps_out", "-j"]
 

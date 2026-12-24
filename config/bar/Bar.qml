@@ -15,7 +15,7 @@ PanelWindow {
 	}
 
 	margins {
-		top: 2
+		top: 4
 		left: Config.outMargin
 		right: Config.outMargin
 	}
