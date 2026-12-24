@@ -14,6 +14,13 @@ Rectangle {
 		width: 2
 	}
 
+	Behavior on width {
+		NumberAnimation {
+			duration: 300
+			easing.type: Easing.OutQuad
+		}
+	}
+
 	radius: height/2
 	//color: Colors.accent
 	gradient: Gradient {
