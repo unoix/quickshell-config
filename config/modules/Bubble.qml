@@ -3,14 +3,16 @@ import Quickshell
 import qs
 
 Rectangle {
-	height: parent ? parent.height - 4 : Config.barHeight
-	width: row.width + (height * 0.25)
+	id: root 
+
+	height: parent ? parent.height : Config.barHeight
+	width: Math.max(row.width + (height * 0.25),height)
 	antialiasing: true
 
 	property real rowSpacing: 6
 
 	border {
-		color: Color.lighter( Colors.accent, 1.7 )
+		color: Color.lighter( Colors.accent, 1 )
 		width: 2
 	}
 
@@ -22,11 +24,11 @@ Rectangle {
 	}
 
 	radius: height/2
-	//color: Colors.accent
+	color: Color.transparent ( Colors.bg, 0.9 )
 	gradient: Gradient {
-		GradientStop { position: 1.0; color: Color.darker ( Colors.accent, 1.35 ) }
-		GradientStop { position: 0.5; color: Colors.accent }
-		GradientStop { position: 0.0; color: Color.lighter( Colors.accent, 1.1 ) }
+		GradientStop { position: 1.0; color: Color.darker ( root.color, 1.5 ) }
+		GradientStop { position: 0.5; color: root.color }
+		GradientStop { position: 0.0; color: Color.lighter ( root.color, 1.25 ) }
 	}
 
 	default property alias contentData: row.data

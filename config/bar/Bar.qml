@@ -18,6 +18,7 @@ PanelWindow {
 		top: 4
 		left: Config.outMargin
 		right: Config.outMargin
+		bottom: -4
 	}
 
 	implicitHeight: Config.barHeight
